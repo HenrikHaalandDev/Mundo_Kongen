@@ -1,0 +1,667 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0f0f0c;
+    --text: #f2ede4;
+    --gold: #d8b14b;
+    --orange: #e35d17;
+    --muted: #8c8577;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(15, 15, 12, 0.6);
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    width: min(1400px, 90%);
+    margin: 0 auto;
+    padding: 1.5rem 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-style: italic;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: var(--text);
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* BUTTON */
+.btn {
+    background: var(--orange);
+    color: white;
+    padding: 0.9rem 1.8rem;
+    border-radius: 999px;
+    font-weight: 500;
+    display: inline-block;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* =========================
+   HERO (FIXED + CENTER + SLOGAN)
+========================= */
+
+.hero {
+    width: min(1400px, 90%);
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;   /* FIX */
+    text-align: center;    /* FIX */
+
+    min-height: calc(100vh - 90px);
+    padding-bottom: 4rem;
+}
+
+.tagline {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 8.5rem);
+    line-height: 0.95;
+    font-weight: 600;
+    max-width: 900px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+/* ✅ NEW SLOGAN */
+.hero-slogan {
+    margin-top: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--gold);
+    letter-spacing: 4px;
+}
+
+.hero p {
+    margin-top: 1.8rem;
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.hero .btn {
+    width: fit-content;
+    margin-top: 2rem;
+}
+
+/* =========================
+   CINEMATIC INTRO ANIMATION
+========================= */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.2s ease forwards;
+}
+
+/* delays for cinematic sequence */
+.delay-1 {
+    animation-delay: 0.3s;
+}
+
+.delay-2 {
+    animation-delay: 0.8s;
+}
+
+.delay-3 {
+    animation-delay: 1.3s;
+}
+
+.delay-4 {
+    animation-delay: 1.8s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* optional: make it more cinematic */
+.hero {
+    overflow: hidden;
+}
+
+/* =========================
+   MENU PAGE
+========================= */
+
+.menu-page {
+    width: min(1400px, 90%);
+    margin: 4rem auto;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-bottom: 3rem;
+
+    color: var(--gold);
+    border: 1px solid rgba(216,177,75,.3);
+
+    padding: 1rem 1.5rem;
+    border-radius: 999px;
+
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: rgba(216,177,75,.1);
+}
+
+.menu-header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.menu-header span {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: .9rem;
+}
+
+.menu-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin-top: 1rem;
+}
+
+.menu-section {
+    margin-bottom: 5rem;
+}
+
+.menu-section h2 {
+    color: var(--gold);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.menu-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    background: #171713;
+    border: 1px solid rgba(216,177,75,.15);
+    border-radius: 20px;
+
+    padding: 1.5rem;
+}
+
+.menu-item img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.menu-content {
+    flex: 1;
+}
+
+.menu-content h3 {
+    font-size: 2rem;
+    margin-bottom: .75rem;
+}
+
+.menu-content p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .menu-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu-item img {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+    }
+}
+
+/* =========================
+   ABOUT PAGE
+========================= */
+
+.about-page {
+    width: min(1400px, 90%);
+    margin: 4rem auto;
+}
+
+.about-header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.about-header span {
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.about-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    margin-top: 1rem;
+}
+
+.about-header h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+    border: 1px solid rgba(216,177,75,.2);
+}
+
+@media (max-width: 900px) {
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   SCROLL TEXT
+========================= */
+
+.scroll-text {
+    margin-top: 2.5rem;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 1px solid rgba(216,177,75,0.2);
+    border-bottom: 1px solid rgba(216,177,75,0.2);
+    padding: 1rem 0;
+}
+
+.scroll-track {
+    display: inline-flex;
+    gap: 4rem;
+    width: max-content;
+    animation: scroll-left 18s linear infinite;
+}
+
+.scroll-track span {
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+@keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* =========================
+   CATERING / CONTACT
+========================= */
+
+.catering-page {
+    width: min(1000px, 90%);
+    margin: 5rem auto;
+}
+
+.catering-hero {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.catering-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    margin-bottom: 1rem;
+}
+
+.catering-hero p {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.contact-card {
+    background: #171713;
+    border: 1px solid rgba(216,177,75,.15);
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.contact-card h2 {
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.contact-card p {
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+label {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+input, textarea {
+    background: #0f0f0c;
+    border: 1px solid rgba(216,177,75,.2);
+    padding: 1rem;
+    border-radius: 10px;
+    color: var(--text);
+}
+
+input:focus, textarea:focus {
+    border-color: var(--gold);
+    outline: none;
+}
+
+button {
+    margin-top: 1rem;
+    background: var(--orange);
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* Tablets */
+@media (max-width: 1024px) {
+
+    .navbar {
+        width: 95%;
+        gap: 1rem;
+    }
+
+    .nav-links {
+        gap: 1.2rem;
+    }
+
+    .hero {
+        width: 95%;
+    }
+
+    .menu-page,
+    .about-page,
+    .catering-page {
+        width: 95%;
+    }
+}
+
+/* Phones */
+@media (max-width: 768px) {
+
+    /* NAVBAR */
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        padding: 1rem 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+
+    .logo {
+        font-size: 2rem;
+    }
+
+    .btn {
+        padding: 0.8rem 1.4rem;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: auto;
+        padding: 4rem 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.8rem, 12vw, 4.5rem);
+    }
+
+    .hero-slogan {
+        font-size: 1.3rem;
+        letter-spacing: 2px;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    /* MENU */
+    .menu-item {
+        padding: 1rem;
+    }
+
+    .menu-content h3 {
+        font-size: 1.5rem;
+    }
+
+    .price {
+        font-size: 1.5rem;
+    }
+
+    /* ABOUT */
+    .about-header h1 {
+        font-size: clamp(2.5rem, 12vw, 4.5rem);
+    }
+
+    .about-text h2 {
+        font-size: 1.6rem;
+    }
+
+    .about-text p {
+        font-size: 1rem;
+    }
+
+    /* CONTACT */
+    .contact-card {
+        padding: 1.5rem;
+    }
+
+    input,
+    textarea {
+        font-size: 16px; /* prevents iPhone zoom */
+    }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .navbar {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    .hero-slogan {
+        font-size: 1.1rem;
+    }
+
+    .tagline {
+        letter-spacing: 2px;
+        font-size: 0.7rem;
+    }
+
+    .menu-header h1,
+    .about-header h1,
+    .catering-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .menu-item {
+        border-radius: 15px;
+    }
+
+    .menu-content h3 {
+        font-size: 1.3rem;
+    }
+
+    .price {
+        font-size: 1.3rem;
+    }
+
+    .back-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .contact-card {
+        padding: 1.2rem;
+    }
+}
+

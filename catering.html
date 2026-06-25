@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering | Mundo</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="icon" type="image/png" href="static/images/pfp.png">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Mundo</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="catering-page">
+
+        <!-- HERO -->
+        <section class="catering-hero">
+            <h1>Catering & Contact</h1>
+            <p>
+                We bring the full Mundo experience directly to your event.
+                Weddings, birthdays, corporate dinners – we’ve got you covered.
+            </p>
+        </section>
+
+        <!-- INFO + FORM -->
+        <section class="contact-grid">
+
+            <!-- CONTACT INFO -->
+            <div class="contact-card">
+                <h2>Contact Info</h2>
+                <p><strong>Email:</strong> mundokongen@gmail.com</p>
+                <p><strong>Phone:</strong> +47 921 29 779</p>
+                <p><strong>Location:</strong> Oslo, Norway</p>
+                <p style="margin-top: 1rem;">
+                    We usually respond within 24 hours.
+                </p>
+            </div>
+
+            <!-- FORM -->
+            <div class="contact-card">
+                <h2>Book Catering</h2>
+
+                <form action="https://formspree.io/f/xojojoae" method="POST">
+                    <input type="hidden" name="access_key" value="c843f7ba-f7e7-4c39-8e9b-c572c578305e">
+                    <input type="hidden" name="subject" value="New Catering Booking - Mundo">
+
+                    <label>Full Name</label>
+                    <input type="text" name="name" required>
+
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+
+                    <label>Event Type</label>
+                    <input type="text" name="event" required>
+
+                    <label>Message</label>
+                    <textarea name="message" required></textarea>
+
+                    <button type="submit">Send Request</button>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
